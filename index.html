@@ -1,0 +1,456 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>A Special Surprise 💗</title>  <style>  
+*{box-sizing:border-box}  
+body{  
+ margin:0;  
+ font-family:Georgia,serif;  
+ background:#ffeaf2;  
+ color:#75465b;  
+ text-align:center;  
+}  
+.page{  
+ min-height:100vh;  
+ padding:25px 16px;  
+ display:none;  
+ align-items:center;  
+ justify-content:center;  
+ flex-direction:column;  
+}  
+.page.active{display:flex}  
+.card{  
+ width:100%;  
+ max-width:430px;  
+ padding:30px 22px;  
+ border-radius:25px;  
+ background:#fffafd;  
+ border:2px solid #f3c5d7;  
+ box-shadow:0 8px 25px #c9789822;  
+}  
+.grid{  
+ background-color:#fffafd;  
+ background-image:  
+ linear-gradient(#f8dce7 1px,transparent 1px),  
+ linear-gradient(90deg,#f8dce7 1px,transparent 1px);  
+ background-size:22px 22px;  
+}  
+h1{color:#c45f89;font-size:28px}  
+h2{color:#c45f89}  
+p{font-size:17px;line-height:1.8}  
+button{  
+ border:0;  
+ border-radius:30px;  
+ padding:13px 26px;  
+ margin:9px;  
+ background:#e98caf;  
+ color:white;  
+ font-size:16px;  
+ cursor:pointer;  
+}  
+button:active{transform:scale(.96)}  
+.no{background:#c5a2b2}  
+input{  
+ width:190px;  
+ padding:14px;  
+ text-align:center;  
+ font-size:25px;  
+ letter-spacing:12px;  
+ border:2px solid #edb3c9;  
+ border-radius:14px;  
+ outline:none;  
+ color:#a34d73;  
+}  
+.small{font-size:13px;color:#a77c90}  
+.emoji{font-size:60px}  
+.envelopes{  
+ display:grid;  
+ grid-template-columns:1fr 1fr;  
+ gap:13px;  
+ width:100%;  
+ max-width:430px;  
+}  
+.envelope{  
+ background:#fffafd;  
+ border:2px solid #efbfd0;  
+ border-radius:18px;  
+ padding:20px 8px;  
+ cursor:pointer;  
+ box-shadow:0 5px 12px #d58aa522;  
+}  
+.envelope span{font-size:42px;display:block}  
+.envelope b{font-size:14px;color:#a94e76}  
+.envelope.opened{background:#fce2ec;border-color:#d97fa2}  
+.modal{  
+ display:none;  
+ position:fixed;  
+ inset:0;  
+ z-index:20;  
+ background:#52283ebd;  
+ align-items:center;  
+ justify-content:center;  
+ padding:20px;  
+}  
+.modal.show{display:flex}  
+.modal .card{max-height:85vh;overflow:auto}  
+.page-number{color:#bd7895;font-size:13px}  
+.special{font-size:23px;font-weight:bold;color:#b74e7c}  
+  
+/* BUTTERFLY HEART ANIMATION */  
+.butterfly-scene{  
+ position:relative;  
+ width:300px;  
+ max-width:100%;  
+ height:250px;  
+ margin:10px auto;  
+}  
+.butterfly{  
+ position:absolute;  
+ top:90px;  
+ font-size:48px;  
+}  
+.b1{left:15px;animation:flyLeft 4s forwards ease-in-out}  
+.b2{right:15px;animation:flyRight 4s forwards ease-in-out}  
+  
+.heart-made{  
+ position:absolute;  
+ left:50%;  
+ top:50%;  
+ transform:translate(-50%,-50%) scale(0);  
+ font-size:90px;  
+ opacity:0;  
+ animation:heartAppear 1s 3.5s forwards;  
+}  
+.letter{  
+ position:absolute;  
+ top:50%;  
+ transform:translateY(-50%);  
+ font-size:43px;  
+ font-weight:bold;  
+ color:#c45f89;  
+ opacity:0;  
+}  
+.letter-h{  
+ left:10%;  
+ animation:letterShow 1s 4.3s forwards;  
+}  
+.letter-a{  
+ right:10%;  
+ animation:letterShow 1s 4.3s forwards;  
+}  
+  
+@keyframes flyLeft{  
+ 0%{transform:translate(0,0)}  
+ 25%{transform:translate(65px,-65px)}  
+ 50%{transform:translate(120px,0)}  
+ 75%{transform:translate(90px,50px)}  
+ 100%{transform:translate(115px,-5px)}  
+}  
+@keyframes flyRight{  
+ 0%{transform:translate(0,0) scaleX(-1)}  
+ 25%{transform:translate(-65px,-65px) scaleX(-1)}  
+ 50%{transform:translate(-120px,0) scaleX(-1)}  
+ 75%{transform:translate(-90px,50px) scaleX(-1)}  
+ 100%{transform:translate(-115px,-5px) scaleX(-1)}  
+}  
+@keyframes heartAppear{  
+ to{  
+  opacity:1;  
+  transform:translate(-50%,-50%) scale(1);  
+ }  
+}  
+@keyframes letterShow{  
+ to{opacity:1}  
+}  
+</style>  </head>  <body>  <!-- QUESTION 1 -->  <section class="page active" id="q1">  
+ <div class="card grid">  
+  <div class="emoji">🎀💗</div>  
+  <h1>What are you to Hadi?</h1>  
+  <button onclick="showPage('q2')">Daughter</button>  
+  <button onclick="showPage('q2')">Wife</button>  
+  <button onclick="showPage('q2')">Friend</button>  
+ </div>  
+</section>  <!-- QUESTION 2 -->  <section class="page" id="q2">  
+ <div class="card grid">  
+  <div class="emoji">💞</div>  
+  <h1>Hadi ka haq kis par hai?</h1>  
+  <button onclick="checkQ2('Left')">Left</button>  
+  <button onclick="checkQ2('Right')">Right</button>  
+  <button onclick="checkQ2('Both')">Both 💗</button>  
+  <p id="q2Result"></p>  
+ </div>  
+</section>  <!-- QUESTION 3 -->  <section class="page" id="q3">  
+ <div class="card grid">  
+  <div class="emoji">🦋💗</div>  
+  <h1>Will you let me kiss you?</h1>  
+  <button onclick="showPage('login')">Yes 💗</button>  
+  <button class="no" onclick="showPage('kissNo')">No 🙈</button>  
+ </div>  
+</section>  <!-- KISS NO PAGE -->  <section class="page" id="kissNo">  
+ <div class="card grid">  
+  <div class="emoji">🥺💌</div>  
+  <h1>A Little Reminder</h1>  
+  <p>You're my wife, but a kiss should always be your choice. I'll wait for your yes. ❤️</p>  
+  <button onclick="showPage('login')">Continue 💗</button>  
+ </div>  
+</section>  <!-- PASSWORD SCREEN -->  <section class="page" id="login">  
+ <div class="card grid">  
+  <div class="emoji">🔐💗</div>  
+  <h1>Unlock Your Surprise</h1>  
+  <p>Enter the secret code to begin</p>  
+  <div style="font-size:30px;color:#e58bad">♡ ♡ ♡ ♡</div>  
+  <br>  
+  <input id="pass" type="password" inputmode="numeric"  
+   maxlength="4" placeholder="••••">  
+  <br><br>  
+  <button onclick="checkPassword()">Unlock 💗</button>  
+  <p class="small" id="loginError"></p>  
+ </div>  
+</section>  <!-- SURPRISE 1 -->  <section class="page" id="surprise1">  
+ <div class="card grid">  
+  <div class="emoji">🐻💕</div>  
+  <h1>Do you want a surprise?</h1>  
+  <button onclick="showPage('envelopes')">Yes 💗</button>  
+  <button class="no" onclick="showPage('surprise2')">No</button>  
+ </div>  
+</section>  <!-- SURPRISE 2 -->  <section class="page" id="surprise2">  
+ <div class="card grid">  
+  <div class="emoji">🥺💌</div>  
+  <h1>Please!</h1>  
+  <p>I made this website only for you.</p>  
+  <button onclick="showPage('envelopes')">Yes 💗</button>  
+  <button class="no" onclick="showPage('surprise3')">No</button>  
+ </div>  
+</section>  <!-- SURPRISE 3 -->  <section class="page" id="surprise3">  
+ <div class="card grid">  
+  <div class="emoji">🥹💕</div>  
+  <h1>No, you have to open this website. Please!</h1>  
+  <button onclick="showPage('envelopes')">Yes 💗</button>  
+ </div>  
+</section>  <!-- SIX ENVELOPES -->  <section class="page" id="envelopes">  
+ <h1>Six Little Envelopes 💌</h1>  
+ <p>Tap each envelope to open it.</p>   <div class="envelopes">  
+  <div class="envelope" onclick="openEnvelope(0,this)">  
+   <span>💌</span><b>The Day We Met</b>  
+  </div>  
+  <div class="envelope" onclick="openEnvelope(1,this)">  
+   <span>💌</span><b>Thank You</b>  
+  </div>  
+  <div class="envelope" onclick="openEnvelope(2,this)">  
+   <span>💌</span><b>Your Beauty</b>  
+  </div>  
+  <div class="envelope" onclick="openEnvelope(3,this)">  
+   <span>💌</span><b>Your Beautiful Heart</b>  
+  </div>  
+  <div class="envelope" onclick="openEnvelope(4,this)">  
+   <span>💌</span><b>Our Future</b>  
+  </div>  
+  <div class="envelope" onclick="openEnvelope(5,this)">  
+   <span>💌</span><b>Our Maryam</b>  
+  </div>  
+ </div>   <p class="small" id="envelopeCount">Opened: 0 / 6</p>  
+ <button id="envelopeNext" style="display:none"  
+  onclick="showPage('butterflies')">Continue 💗</button>  
+</section>  <!-- ENVELOPE POPUP -->  <div class="modal" id="envelopeModal">  
+ <div class="card grid">  
+  <div class="emoji">💌🌸</div>  
+  <h2 id="envTitle"></h2>  
+  <p id="envText"></p>  
+  <button onclick="closeEnvelope()">Close 💗</button>  
+ </div>  
+</div>  <!-- BUTTERFLIES H ❤️ A -->  <section class="page" id="butterflies">  
+ <div class="card">  
+  <h1>A Little Magic For You</h1>  
+  <p>Watch the butterflies make a heart! 🦋</p>    <div class="butterfly-scene">  
+   <div class="butterfly b1">🦋</div>  
+   <div class="butterfly b2">🦋</div>  
+   <div class="letter letter-h">H</div>  
+   <div class="heart-made">❤️</div>  
+   <div class="letter letter-a">A</div>  
+  </div>    <h2>H ❤️ A</h2>  
+  <p>Made with love, just for you.</p>  
+  <button onclick="showPage('specialNote')">Continue 💌</button>  
+ </div>  
+</section>  <!-- SPECIAL NOTE INTRO -->  <section class="page" id="specialNote">  
+ <div class="card grid">  
+  <div class="emoji">🌷💗</div>  
+  <div class="special">This is a special note.</div>  
+  <p><b>Tap to view</b></p>  
+  <button onclick="showPage('note1')">Tap to view 💌</button>  
+ </div>  
+</section>  <!-- NOTE 1 -->  <section class="page" id="note1">  
+ <div class="card grid">  
+  <div class="page-number">PAGE 1 OF 6</div>  
+  <h1>The Day We Met 💗</h1>  
+  <p>I still feel so happy thinking about the day we met. Sometimes I wonder how life brought us together, and it makes me feel grateful. Meeting you was a beautiful surprise, and I will always be lucky to have you in my life.</p>  
+  <button onclick="showPage('note2')">Next Page →</button>  
+ </div>  
+</section>  <!-- NOTE 2 -->  <section class="page" id="note2">  
+ <div class="card grid">  
+  <div class="page-number">PAGE 2 OF 6</div>  
+  <h1>Thank You For Saying Yes 💍</h1>  
+  <p>Your acceptance made a special place in my heart even more special. Thank you for trusting me and giving our story a chance. I hope we always treat each other with care, respect and happiness.</p>  
+  <button onclick="showPage('note3')">Next Page →</button>  
+ </div>  
+</section>  <!-- NOTE 3 -->  <section class="page" id="note3">  
+ <div class="card grid">  
+  <div class="page-number">PAGE 3 OF 6</div>  
+  <h1>Your Beauty 🌸</h1>  
+  <p>Even a thousand compliments would not be enough to describe your beauty. Your smile has its own charm, and your little expressions make you even more lovely. You are beautiful in ways words cannot fully explain.</p>  
+  <button onclick="showPage('note4')">Next Page →</button>  
+ </div>  
+</section>  <!-- NOTE 4 -->  <section class="page" id="note4">  
+ <div class="card grid">  
+  <div class="page-number">PAGE 4 OF 6</div>  
+  <h1>Your Beautiful Heart 💕</h1>  
+  <p>There is so much more to admire about you than your appearance. The way you speak, your little habits and the happiness you bring to simple moments make you wonderful. Your personality has a beauty of its own.</p>  
+  <button onclick="showPage('note5')">Next Page →</button>  
+ </div>  
+</section>  <!-- NOTE 5 -->  <section class="page" id="note5">  
+ <div class="card grid">  
+  <div class="page-number">PAGE 5 OF 6</div>  
+  <h1>Our Future Together ✨</h1>  
+  <p>I hope our future is full of beautiful memories. I want us to stand beside each other through happy days and difficult days, keep supporting one another and keep finding reasons to smile. InshaAllah, many wonderful years are waiting for us.</p>  
+  <button onclick="showPage('note6')">Next Page →</button>  
+ </div>  
+</section>  <!-- NOTE 6 -->  <section class="page" id="note6">  
+ <div class="card grid">  
+  <div class="page-number">PAGE 6 OF 6</div>  
+  <h1>Our Little Maryam 👶🏻💗</h1>  
+  <p>And maybe one day, InshaAllah, we will welcome our little Maryam. I imagine her having her mama's beautiful smile, lovely eyes and sweet nature. I hope she grows up surrounded by love and happiness. She will be our little princess.</p>  
+  <button onclick="showPage('loveQuestion')">Finish 💗</button>  
+ </div>  
+</section>  <!-- FINAL QUESTION -->  <section class="page" id="loveQuestion">  
+ <div class="card grid">  
+  <div class="emoji">💗🥺</div>  
+  <h1>Do you love me?</h1>  
+  <button onclick="showPage('loveYes')">Yes ❤️</button>  
+  <button class="no" onclick="showPage('loveNo')">Nooo 🙈</button>  
+ </div>  
+</section>  <!-- YES RESPONSE -->  <section class="page" id="loveYes">  
+ <div class="card grid">  
+  <div class="emoji">🥰💗</div>  
+  <h1>Yay! You Made Me Happy!</h1>  
+  <p>That means a lot. Here's to more beautiful memories together!</p>  
+ </div>  
+</section>  <!-- NO RESPONSE -->  <section class="page" id="loveNo">  
+ <div class="card grid">  
+  <div class="emoji">🥺💔</div>  
+  <h1>Nooo? Are You Sure?</h1>  
+  <p>I'll still hope I can make you smile! 💗</p>  
+  <button onclick="showPage('loveQuestion')">Try Again 💌</button>  
+ </div>  
+</section>  <script>  
+const SECRET_CODE = "2609";  
+  
+function showPage(id){  
+ document.querySelectorAll(".page").forEach(function(page){  
+  page.classList.remove("active");  
+ });  
+ document.getElementById(id).classList.add("active");  
+ window.scrollTo(0,0);  
+  
+ if(id === "butterflies"){  
+  const scene = document.querySelector(".butterfly-scene");  
+  scene.innerHTML =  
+   '<div class="butterfly b1">🦋</div>' +  
+   '<div class="butterfly b2">🦋</div>' +  
+   '<div class="letter letter-h">H</div>' +  
+   '<div class="heart-made">❤️</div>' +  
+   '<div class="letter letter-a">A</div>';  
+ }  
+}  
+  
+/* QUESTION 2 */  
+function checkQ2(answer){  
+ const result = document.getElementById("q2Result");  
+  
+ if(answer === "Both"){  
+  result.textContent = "Correct! 💗";  
+  setTimeout(function(){  
+   showPage("q3");  
+   result.textContent = "";  
+  },700);  
+ }else{  
+  result.textContent = "Wrong answer! Try again 💕";  
+ }  
+}  
+  
+/* PASSWORD */  
+const pass = document.getElementById("pass");  
+  
+pass.addEventListener("input",function(){  
+ this.value = this.value.replace(/\D/g,"").slice(0,4);  
+});  
+  
+pass.addEventListener("keydown",function(e){  
+ if(e.key === "Enter") checkPassword();  
+});  
+  
+function checkPassword(){  
+ if(pass.value === SECRET_CODE){  
+  document.getElementById("loginError").textContent = "";  
+  showPage("surprise1");  
+ }else{  
+  document.getElementById("loginError").textContent =  
+   "Wrong code. Try again 💗";  
+  pass.value = "";  
+ }  
+}  
+  
+/* ENVELOPE MESSAGES */  
+const envelopeMessages = [  
+ [  
+  "The Day We Met 💗",  
+  "I am very lucky that I met you. You coming into my life is one of the most beautiful things that happened to me. I feel blessed to have someone like you."  
+ ],  
+ [  
+  "Thank You For Saying Yes 💍",  
+  "Thank you so much for accepting my proposal. Your yes means more to me than words can explain. I hope we always stay happy together."  
+ ],  
+ [  
+  "Your Beauty 🌸",  
+  "Your beauty is something I can never explain completely. Your smile and your eyes have their own charm. You are truly special."  
+ ],  
+ [  
+  "Your Beautiful Heart 💕",  
+  "You are beautiful not only from the outside but also in your own little ways. Your smile, your nature and your personality make you even more beautiful."  
+ ],  
+ [  
+  "Our Future Together ✨",  
+  "InshaAllah, I want our future to be full of happiness. I want us to support each other, share every happiness and make countless beautiful memories."  
+ ],  
+ [  
+  "Our Little Maryam 👶🏻💗",  
+  "InshaAllah, one day we will welcome our little Maryam. I hope she has her mama's beautiful smile, lovely eyes and sweet nature. She will be our little princess."  
+ ]  
+];  
+  
+let openedEnvelopes = new Set();  
+  
+function openEnvelope(index,element){  
+ document.getElementById("envTitle").textContent =  
+  envelopeMessages[index][0];  
+  
+ document.getElementById("envText").textContent =  
+  envelopeMessages[index][1];  
+  
+ document.getElementById("envelopeModal").classList.add("show");  
+  
+ openedEnvelopes.add(index);  
+ element.classList.add("opened");  
+  
+ document.getElementById("envelopeCount").textContent =  
+  "Opened: " + openedEnvelopes.size + " / 6";  
+  
+ if(openedEnvelopes.size === 6){  
+  document.getElementById("envelopeNext").style.display = "inline-block";  
+ }  
+}  
+  
+function closeEnvelope(){  
+ document.getElementById("envelopeModal").classList.remove("show");  
+}  
+</script>  </body>  
+</html>
